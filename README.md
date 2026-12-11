@@ -3,7 +3,7 @@
 [![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8?logo=go)](https://go.dev/)
 [![Build](https://img.shields.io/github/actions/workflow/status/parsabordbar/ctx3/ci.yml?label=build)](https://github.com/parsabordbar/ctx3/actions)
 [![Downloads](https://img.shields.io/github/downloads/parsabordbar/ctx3/total.svg)](https://github.com/parsabordbar/ctx3/releases)
-[![License](https://img.shields.io/github/license/parsabordbar/ctx3)](LICENSE)
+[License: Custom restrictive](LICENSE)
 [![Stars](https://img.shields.io/github/stars/parsabordbar/ctx3?style=social)](https://github.com/parsabordbar/ctx3)
 
 <p align="center">
@@ -831,6 +831,8 @@ import (
 ## Contributing
 
 Contributions welcome! Open issues or PRs. If you're proposing a larger change, please start a discussion first.
+
+ctx3 uses a custom restrictive license; it is not a standard or OSI-approved open-source license. Each person or organization must have at least one contribution accepted and merged into the [official ctx3 repository](https://github.com/ParsaBordbar/ctx3) before retaining, using, modifying, or distributing a copy. A temporary working copy is allowed only to prepare or submit that contribution; a submitted but unmerged PR does not qualify. See [LICENSE](LICENSE) for the complete terms.
 
 **Workflow:** `main` is always releasable and protected — branch off it (`feat/…`, `fix/…`), open a PR, get CI green (`go test ./...` + `go build`), then squash‑merge. Use [Conventional Commit](https://www.conventionalcommits.org) titles.
 
