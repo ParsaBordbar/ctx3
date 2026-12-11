@@ -1,21 +1,69 @@
-MIT License
-
+ctx3 Custom Restrictive License
 Copyright (c) 2025 Parsa Bordbar
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This is a custom, restrictive license. It is not a standard or OSI-approved
+open-source license.
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+1. Definitions
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+"Official Repository" means https://github.com/ParsaBordbar/ctx3.
+
+"Contribution" means a proposed change to ctx3 that the project maintainer
+accepts and merges into the Official Repository. Submitting or opening a pull
+request is not sufficient; the change must be accepted and merged.
+
+"Covered Work" means ctx3 and any translation, port, adaptation, or rewrite of
+any part of ctx3, whether created manually or with an AI or large language
+model.
+
+2. Limited permission to prepare a contribution
+
+Before qualifying under section 3, you may make a temporary working copy only
+to inspect ctx3 and prepare or submit a Contribution. This limited permission
+does not allow you to retain the copy for other purposes, use it as a product
+or service, or distribute or publish it. If the Contribution is not accepted
+and merged, you must delete the working copy and may not continue using or
+distributing it.
+
+3. Condition for other copying and use
+
+Each individual or legal entity must make at least one Contribution that is
+accepted and merged into the Official Repository before that individual or
+entity may retain, use, modify, or distribute any other copy of a Covered
+Work. A submitted, pending, closed-unmerged, or rejected Contribution does
+not meet this condition.
+
+One qualifying merged Contribution satisfies this condition for that same
+individual or legal entity for any number of copies or installations. A
+Contribution by one individual or entity does not satisfy the condition for
+another individual or entity. Each recipient who retains or uses a copy must
+qualify independently.
+
+After meeting this condition, Parsa Bordbar grants you a non-exclusive,
+worldwide, royalty-free permission to retain, use, modify, and distribute the
+Covered Work, subject to all terms in this license. You may not remove or
+obscure this license or the copyright and attribution notices.
+
+4. Attribution for translations, ports, and rewrites
+
+Every translation, port, adaptation, or rewrite of any part of ctx3 must
+include clear credit to Parsa Bordbar and link to the Official Repository.
+This requirement also applies to work generated or assisted by an AI or large
+language model; AI generation does not remove the attribution requirement.
+
+Include this notice in the Covered Work, or in a prominent accompanying
+NOTICE, README, or equivalent attribution document:
+
+  Based on ctx3 by Parsa Bordbar: https://github.com/ParsaBordbar/ctx3
+
+Keep this license and the original copyright notice with every distributed
+copy of the Covered Work.
+
+5. Disclaimer
+
+THE COVERED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE EXTENT PERMITTED
+BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION
+WITH THE COVERED WORK OR THE USE OR OTHER DEALINGS IN THE COVERED WORK.

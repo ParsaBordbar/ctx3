@@ -2,14 +2,15 @@ package cmd
 
 import (
 	"fmt"
-	"os"
 
 	"github.com/parsabordbar/ctx3/flow"
 	"github.com/spf13/cobra"
 )
 
 var (
+	flowBudget     int
 	flowMermaid    bool
+	flowPackages   bool
 	flowOutputPath string
 	flowEntryOnly  bool
 	flowDepth      int
@@ -20,21 +21,33 @@ var flowCmd = &cobra.Command{
 	Short: "Analyze and visualize code flow / call graph",
 	Long: `Analyze the call graph and code flow of a Go project.
 
+Type-checks the module for precise call resolution. When the tree does not
+compile — mid-refactor, partial checkout — it falls back to parse-only analysis
+and marks the result degraded: calls resolve by name, so a method called on a
+value is linked only when one type in the module declares it.
+
+Views:
+  - Default: tree of function calls from each entry point
+  - Packages (-p): the graph collapsed to package granularity — who calls whom,
+    weighted by call sites. The function tree is unreadable past a few hundred
+    functions; this stays one screen and answers how the system fans out.
+
 Output formats:
-  - Default: Human-readable tree of function calls
-  - Mermaid (-m): Flowchart in Mermaid markdown format (saves to file with -o)
+  - Text (default), or Mermaid (-m) markdown; combine -p -m for a package diagram
+  - -o writes to a file instead of stdout
 
 Examples:
   ctx3 flow .
-  ctx3 flow . --mermaid
+  ctx3 flow . --packages               # package-level map
+  ctx3 flow . --packages --mermaid     # package diagram that actually renders
   ctx3 flow . --mermaid -o flow.md
-  ctx3 flow . --entry-only --depth 3`,
-	Args: cobra.MaximumNArgs(1),
+  ctx3 flow . --entry-only --depth 3
+  ctx3 flow . --skill                  # write a Claude Code skill
+  ctx3 flow . --skill -o -             # preview SKILL.md, write nothing`,
+	Args:         cobra.MaximumNArgs(1),
+	SilenceUsage: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
-		dir := "."
-		if len(args) > 0 {
-			dir = args[0]
-		}
+		dir := dirArg(args)
 
 		cfg := flow.Config{
 			RootDir:   dir,
@@ -47,30 +60,41 @@ Examples:
 			return fmt.Errorf("flow analysis failed: %w", err)
 		}
 
+		if skillEmit {
+			return emitSkill("flow", graph.Skill(projectBaseName(dir)), dir, flowOutputPath)
+		}
+
 		var output string
-		if flowMermaid {
-			output = flow.RenderMermaid(graph)
-		} else {
-			output = flow.RenderText(graph)
-		}
-
-		if flowOutputPath != "" {
-			if err := os.WriteFile(flowOutputPath, []byte(output), 0o644); err != nil {
-				return fmt.Errorf("writing output: %w", err)
+		switch {
+		case flowPackages && flowMermaid:
+			output = flow.RenderPackageMermaid(flow.PackageGraph(graph, projectBaseName(dir)))
+		case flowPackages:
+			st, err := outStyle(flowOutputPath)
+			if err != nil {
+				return err
 			}
-			fmt.Fprintf(os.Stderr, "Flow written to %s\n", flowOutputPath)
-		} else {
-			fmt.Print(output)
+			output = flow.RenderPackageFlowStyled(flow.PackageGraph(graph, projectBaseName(dir)), st)
+		case flowMermaid:
+			output = flow.RenderMermaid(graph)
+		default:
+			st, err := outStyle(flowOutputPath)
+			if err != nil {
+				return err
+			}
+			output = flow.RenderStyled(graph, st)
 		}
 
-		return nil
+		return writeOut(fitBudget(output, flowBudget), flowOutputPath, "Flow")
 	},
 }
 
 func init() {
 	flowCmd.Flags().BoolVarP(&flowMermaid, "mermaid", "m", false, "Output as Mermaid flowchart markdown")
+	flowCmd.Flags().BoolVarP(&flowPackages, "packages", "p", false, "Collapse the graph to package granularity (one-screen fan-out map)")
 	flowCmd.Flags().StringVarP(&flowOutputPath, "output", "o", "", "Write output to file (default: stdout)")
 	flowCmd.Flags().BoolVar(&flowEntryOnly, "entry-only", false, "Only trace calls from entry point files (main.go, etc.)")
 	flowCmd.Flags().IntVar(&flowDepth, "depth", 0, "Maximum call depth to trace (0 = unlimited)")
+	flowCmd.Flags().IntVar(&flowBudget, "budget", 0, "Token budget: truncate the rendering to fit (0 = unlimited)")
+	bindSkillEmitFlags(flowCmd.Flags())
 	rootCmd.AddCommand(flowCmd)
 }
